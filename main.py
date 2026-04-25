@@ -112,6 +112,302 @@ def create_browser(playwright: sync_playwright) -> tuple:
     return browser, context, page
 
 
-if __name__ == "__main__":
+def login(page: Page, logger: logging.Logger) -> bool:
+    logger.info("开始登录流程...")
+    page.goto(config.LOGIN_URL)
+    page.wait_for_load_state("networkidle")
+    time.sleep(2)
+
+    for attempt in range(10):
+        logger.info(f"登录尝试 #{attempt + 1}")
+
+        captcha_img = page.locator("img[src*='captcha'], img[src*='verify'], img[id*='captcha'], img[id*='verify']")
+        if captcha_img.count() == 0:
+            captcha_img = page.locator("#codeImg")
+        if captcha_img.count() == 0:
+            logger.warning("未找到验证码图片元素，尝试页面所有img...")
+            captcha_img = page.locator("img").filter(has_text="")
+            logger.info(f"页面共 {captcha_img.count()} 个img元素")
+
+        image_bytes = captcha_img.first.screenshot()
+        captcha_text = recognize_captcha(image_bytes)
+        logger.info(f"验证码识别结果: {captcha_text}")
+
+        page.fill('input[name="email"], input[id="email"]', config.CREDENTIALS["email"])
+        page.fill('input[name="password"], input[id="password"]', config.CREDENTIALS["password"])
+        page.fill('input[name="code"], input[id="code"], input[name="captcha"]', captcha_text)
+
+        page.click('button[type="submit"], input[type="submit"], button:has-text("登录")')
+        time.sleep(3)
+
+        current_url = page.url
+        if "/user/login" not in current_url:
+            logger.info(f"登录成功，当前页面: {current_url}")
+            return True
+
+        logger.warning(f"登录失败，仍在登录页: {current_url}")
+        try:
+            captcha_img.first.click()
+            time.sleep(1)
+        except Exception:
+            page.reload()
+            page.wait_for_load_state("networkidle")
+            time.sleep(2)
+
+    logger.error("登录失败，已达最大尝试次数")
+    return False
+
+
+def detect_captcha(page: Page) -> bool:
+    body_text = page.locator("body").inner_text()
+    if "验证码保护" in body_text:
+        return True
+    captcha_elements = page.locator("img[src*='captcha']")
+    if captcha_elements.count() > 0:
+        return True
+    return False
+
+
+def handle_captcha(page: Page, logger: logging.Logger) -> bool:
+    logger.info("检测到验证码拦截，开始处理...")
+    time.sleep(1)
+
+    for attempt in range(100):
+        logger.info(f"验证码处理尝试 #{attempt + 1}")
+
+        captcha_img = page.locator("img[src*='captcha']")
+        if captcha_img.count() == 0:
+            captcha_img = page.locator("img[src*='verify']")
+        if captcha_img.count() == 0:
+            logger.warning("未找到验证码图片，尝试刷新页面...")
+            page.reload()
+            page.wait_for_load_state("networkidle")
+            time.sleep(2)
+            continue
+
+        image_bytes = captcha_img.first.screenshot()
+        captcha_text = recognize_captcha(image_bytes)
+        logger.info(f"验证码识别结果: {captcha_text}")
+
+        captcha_input = page.locator(
+            'input[name="captcha"], input[name="code"], '
+            'input[id="captcha"], input[id="code"], '
+            'input[type="text"]'
+        )
+        if captcha_input.count() > 0:
+            captcha_input.first.fill(captcha_text)
+        else:
+            logger.warning("未找到验证码输入框")
+            page.screenshot(path="captcha_page_debug.png")
+            continue
+
+        submit_btn = page.locator(
+            'button[type="submit"], input[type="submit"], '
+            'button:has-text("提交"), button:has-text("确定")'
+        )
+        if submit_btn.count() > 0:
+            submit_btn.first.click()
+        else:
+            page.keyboard.press("Enter")
+
+        time.sleep(2)
+
+        if not detect_captcha(page):
+            logger.info("验证码处理成功")
+            return True
+
+        logger.info("验证码验证失败，重试...")
+
+    logger.error("验证码处理失败，已达最大尝试次数")
+    return False
+
+
+def get_download_list(page: Page, logger: logging.Logger) -> list:
+    logger.info("获取XML下载列表...")
+    page.goto(f"{config.SHARE_DATA_URL}?max={config.SHARE_DATA_MAX}")
+    page.wait_for_load_state("networkidle")
+    time.sleep(2)
+
+    if detect_captcha(page):
+        if not handle_captcha(page, logger):
+            logger.error("无法通过验证码，无法获取下载列表")
+            return []
+        page.goto(f"{config.SHARE_DATA_URL}?max={config.SHARE_DATA_MAX}")
+        page.wait_for_load_state("networkidle")
+        time.sleep(2)
+
+    table_xpath = "/html/body/div[4]/div[1]/div/div[2]/table/tbody"
+    table = page.locator(f"xpath={table_xpath}")
+    rows = table.locator("tr")
+    row_count = rows.count()
+    logger.info(f"表格共 {row_count} 行")
+
+    download_list = []
+    for i in range(row_count):
+        row = rows.nth(i)
+        links = row.locator("a")
+        for j in range(links.count()):
+            link = links.nth(j)
+            href = link.get_attribute("href")
+            text = link.inner_text().strip()
+            if href and ("download" in href or ".xml" in href or "XML" in text.upper()):
+                filename = text if text.endswith(".xml") else f"{text}.xml"
+                download_list.append({
+                    "url": href if href.startswith("http") else f"{config.CNVD_BASE_URL}{href}",
+                    "filename": filename.replace("/", "_").replace("\\", "_"),
+                })
+
+    logger.info(f"共找到 {len(download_list)} 个下载链接")
+    return download_list
+
+
+def download_file(page: Page, url: str, filename: str, logger: logging.Logger) -> bool:
+    filepath = os.path.join(config.DOWNLOAD_DIR, filename)
+    os.makedirs(config.DOWNLOAD_DIR, exist_ok=True)
+
+    try:
+        with page.expect_download(timeout=60000) as download_info:
+            page.goto(url)
+        download = download_info.value
+        download.save_as(filepath)
+
+        file_size = os.path.getsize(filepath)
+        logger.info(f"下载完成: {filename} ({file_size} bytes)")
+        return True
+    except Exception as e:
+        logger.error(f"浏览器下载失败: {filename} - {e}")
+
+    # 备选：HTTP请求下载
+    try:
+        import requests
+        cookies = page.context.cookies()
+        session = requests.Session()
+        for cookie in cookies:
+            session.cookies.set(cookie["name"], cookie["value"], domain=cookie.get("domain", ""))
+
+        headers = {
+            "User-Agent": (
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/120.0.0.0 Safari/537.36"
+            ),
+            "Referer": page.url,
+        }
+
+        response = session.get(url, headers=headers, timeout=60)
+        if response.status_code == 521 or "captcha" in response.text[:500].lower():
+            logger.warning(f"下载触发验证码拦截: {filename}")
+            return False
+
+        if response.status_code != 200:
+            logger.error(f"下载失败 [{response.status_code}]: {filename}")
+            return False
+
+        with open(filepath, "wb") as f:
+            f.write(response.content)
+
+        file_size = len(response.content)
+        logger.info(f"下载完成(HTTP): {filename} ({file_size} bytes)")
+        return True
+    except Exception as e:
+        logger.error(f"HTTP下载异常: {filename} - {e}")
+        return False
+
+
+def print_progress(current: int, total: int, start_time: float, logger: logging.Logger) -> None:
+    elapsed = time.time() - start_time
+    speed = current / elapsed if elapsed > 0 else 0
+    remaining = (total - current) / speed if speed > 0 else 0
+    remaining_str = time.strftime("%H:%M:%S", time.gmtime(remaining))
+
+    filled = int(40 * current / total)
+    bar = "█" * filled + "░" * (40 - filled)
+    pct = current / total * 100
+
+    msg = f"\r进度: [{bar}] {pct:.1f}% ({current}/{total}) | 速度: {speed:.2f}file/s | 剩余: {remaining_str}"
+    print(msg, end="", flush=True)
+    if current % 10 == 0 or current == total:
+        logger.info(f"下载进度: {current}/{total} [{pct:.1f}%]")
+
+
+def main():
+    start_time = time.time()
     logger = setup_logging()
-    logger.info("测试日志模块")
+    logger.info("=" * 50)
+    logger.info("CNVD XML 爬虫启动")
+    logger.info(f"无头模式: {config.HEADLESS}")
+
+    os.makedirs(config.DOWNLOAD_DIR, exist_ok=True)
+
+    record = load_record()
+    downloaded_files = get_downloaded_files(record)
+    logger.info(f"已有下载记录: {len(downloaded_files)} 个文件")
+
+    stats = {"downloaded": 0, "skipped": 0, "captcha_triggered": 0}
+
+    with sync_playwright() as p:
+        browser, context, page = create_browser(p)
+        try:
+            if not login(page, logger):
+                logger.error("登录失败，程序退出")
+                return
+
+            dl_list = get_download_list(page, logger)
+            if not dl_list:
+                logger.warning("未找到任何下载链接")
+                return
+
+            total = len(dl_list)
+            logger.info(f"共 {total} 个文件待处理")
+
+            for i, item in enumerate(dl_list):
+                filename = item["filename"]
+                url = item["url"]
+
+                if filename in downloaded_files:
+                    stats["skipped"] += 1
+                    print_progress(i + 1, total, start_time, logger)
+                    continue
+
+                interval = random.uniform(*config.DOWNLOAD_INTERVAL)
+                logger.debug(f"等待 {interval:.1f} 秒...")
+                time.sleep(interval)
+
+                success = download_file(page, url, filename, logger)
+
+                if not success:
+                    stats["captcha_triggered"] += 1
+                    page.screenshot(path="debug_before_captcha.png")
+                    if detect_captcha(page):
+                        if handle_captcha(page, logger):
+                            success = download_file(page, url, filename, logger)
+
+                if success:
+                    add_record(record, filename, url)
+                    stats["downloaded"] += 1
+                    downloaded_files.add(filename)
+                else:
+                    logger.error(f"下载失败（跳过）: {filename}")
+                    add_record(record, filename, url, status="failed")
+
+                print_progress(i + 1, total, start_time, logger)
+
+        finally:
+            browser.close()
+
+    elapsed = time.time() - start_time
+    elapsed_str = time.strftime("%H:%M:%S", time.gmtime(elapsed))
+    print()
+    summary = (
+        f"\n本次运行统计:\n"
+        f"  新下载: {stats['downloaded']} 个文件\n"
+        f"  跳过(已存在): {stats['skipped']} 个文件\n"
+        f"  总耗时: {elapsed_str}\n"
+        f"  验证码触发: {stats['captcha_triggered']} 次"
+    )
+    print(summary)
+    logger.info(summary)
+
+
+if __name__ == "__main__":
+    main()
