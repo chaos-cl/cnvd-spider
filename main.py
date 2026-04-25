@@ -67,6 +67,34 @@ def add_record(record: dict, filename: str, url: str, status: str = "success") -
     save_record(record)
 
 
+def recognize_captcha(image_bytes: bytes) -> str:
+    client = OpenAI(
+        base_url=config.LLM_CONFIG["base_url"],
+        api_key=config.LLM_CONFIG["api_key"],
+    )
+    b64_image = base64.b64encode(image_bytes).decode("utf-8")
+
+    response = client.chat.completions.create(
+        model=config.LLM_CONFIG["model"],
+        messages=[
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": config.CAPTCHA_PROMPT},
+                    {
+                        "type": "image_url",
+                        "image_url": {"url": f"data:image/png;base64,{b64_image}"},
+                    },
+                ],
+            }
+        ],
+        timeout=config.LLM_CONFIG["timeout"],
+    )
+
+    result = response.choices[0].message.content.strip()
+    return result
+
+
 if __name__ == "__main__":
     logger = setup_logging()
     logger.info("测试日志模块")
