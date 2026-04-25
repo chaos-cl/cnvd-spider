@@ -527,14 +527,17 @@ def main():
                 logger.debug(f"等待 {interval:.1f} 秒...")
                 time.sleep(interval)
 
-                success = download_file(page, url, filename, logger)
+                try:
+                    success = download_file(page, url, filename, logger)
 
-                if not success:
-                    stats["captcha_triggered"] += 1
-                    page.screenshot(path="debug_before_captcha.png")
-                    if detect_captcha(page):
-                        if handle_captcha(page, logger):
-                            success = download_file(page, url, filename, logger)
+                    if not success:
+                        stats["captcha_triggered"] += 1
+                        if detect_captcha(page):
+                            if handle_captcha(page, logger):
+                                success = download_file(page, url, filename, logger)
+                except Exception as e:
+                    logger.error(f"下载异常: {filename} - {e}")
+                    success = False
 
                 if success:
                     add_record(record, filename, url)
@@ -546,8 +549,13 @@ def main():
 
                 print_progress(i + 1, total, start_time, logger)
 
+        except Exception as e:
+            logger.error(f"程序异常: {e}")
         finally:
-            browser.close()
+            try:
+                browser.close()
+            except Exception:
+                pass
 
     elapsed = time.time() - start_time
     elapsed_str = time.strftime("%H:%M:%S", time.gmtime(elapsed))
