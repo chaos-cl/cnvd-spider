@@ -95,6 +95,23 @@ def recognize_captcha(image_bytes: bytes) -> str:
     return result
 
 
+def create_browser(playwright: sync_playwright) -> tuple:
+    browser = playwright.chromium.launch(
+        headless=config.HEADLESS,
+        args=["--disable-blink-features=AutomationControlled"],
+    )
+    context = browser.new_context(
+        viewport={"width": 1920, "height": 1080},
+        user_agent=(
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/120.0.0.0 Safari/537.36"
+        ),
+    )
+    page = context.new_page()
+    return browser, context, page
+
+
 if __name__ == "__main__":
     logger = setup_logging()
     logger.info("测试日志模块")
