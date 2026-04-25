@@ -40,6 +40,33 @@ def setup_logging() -> logging.Logger:
     return logger
 
 
+def load_record() -> dict:
+    if os.path.exists(config.RECORD_FILE):
+        with open(config.RECORD_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {"last_update": None, "records": []}
+
+
+def save_record(record: dict) -> None:
+    record["last_update"] = datetime.now().isoformat(timespec="seconds")
+    with open(config.RECORD_FILE, "w", encoding="utf-8") as f:
+        json.dump(record, f, ensure_ascii=False, indent=2)
+
+
+def get_downloaded_files(record: dict) -> set:
+    return {r["filename"] for r in record["records"] if r["status"] == "success"}
+
+
+def add_record(record: dict, filename: str, url: str, status: str = "success") -> None:
+    record["records"].append({
+        "filename": filename,
+        "url": url,
+        "download_time": datetime.now().isoformat(timespec="seconds"),
+        "status": status,
+    })
+    save_record(record)
+
+
 if __name__ == "__main__":
     logger = setup_logging()
     logger.info("测试日志模块")
