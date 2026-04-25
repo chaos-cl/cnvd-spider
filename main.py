@@ -415,23 +415,16 @@ def get_download_list(page: Page, logger: logging.Logger) -> list:
     return download_list
 
 
+class CaptchaTriggered(Exception):
+    """下载触发验证码拦截"""
+    pass
+
+
 def download_file(page: Page, url: str, filename: str, logger: logging.Logger) -> bool:
     filepath = os.path.join(config.DOWNLOAD_DIR, filename)
     os.makedirs(config.DOWNLOAD_DIR, exist_ok=True)
 
-    try:
-        with page.expect_download(timeout=60000) as download_info:
-            page.goto(url)
-        download = download_info.value
-        download.save_as(filepath)
-
-        file_size = os.path.getsize(filepath)
-        logger.info(f"下载完成: {filename} ({file_size} bytes)")
-        return True
-    except Exception as e:
-        logger.error(f"浏览器下载失败: {filename} - {e}")
-
-    # 备选：HTTP请求下载
+    # HTTP请求下载（优先，更快）
     try:
         import requests
         cookies = page.context.cookies()
@@ -448,10 +441,18 @@ def download_file(page: Page, url: str, filename: str, logger: logging.Logger) -
             "Referer": page.url,
         }
 
-        response = session.get(url, headers=headers, timeout=60)
-        if response.status_code == 521 or "captcha" in response.text[:500].lower():
-            logger.warning(f"下载触发验证码拦截: {filename}")
-            return False
+        response = session.get(url, headers=headers, timeout=60, allow_redirects=False)
+
+        # 检测521验证码拦截
+        if response.status_code == 521:
+            logger.warning(f"下载触发521验证码拦截: {filename}")
+            raise CaptchaTriggered(f"HTTP 521: {filename}")
+
+        # 检测响应内容中的验证码特征
+        content_type = response.headers.get("Content-Type", "")
+        if "text/html" in content_type and ("验证码保护" in response.text[:1000] or "captcha" in response.text[:500].lower()):
+            logger.warning(f"下载响应包含验证码页面: {filename}")
+            raise CaptchaTriggered(f"验证码页面: {filename}")
 
         if response.status_code != 200:
             logger.error(f"下载失败 [{response.status_code}]: {filename}")
@@ -461,8 +462,10 @@ def download_file(page: Page, url: str, filename: str, logger: logging.Logger) -
             f.write(response.content)
 
         file_size = len(response.content)
-        logger.info(f"下载完成(HTTP): {filename} ({file_size} bytes)")
+        logger.info(f"下载完成: {filename} ({file_size} bytes)")
         return True
+    except CaptchaTriggered:
+        raise
     except Exception as e:
         logger.error(f"HTTP下载异常: {filename} - {e}")
         return False
@@ -514,13 +517,16 @@ def main():
             total = len(dl_list)
             logger.info(f"共 {total} 个文件待处理")
 
-            for i, item in enumerate(dl_list):
+            i = 0
+            while i < len(dl_list):
+                item = dl_list[i]
                 filename = item["filename"]
                 url = item["url"]
 
                 if filename in downloaded_files:
                     stats["skipped"] += 1
                     print_progress(i + 1, total, start_time, logger)
+                    i += 1
                     continue
 
                 interval = random.uniform(*config.DOWNLOAD_INTERVAL)
@@ -530,24 +536,47 @@ def main():
                 try:
                     success = download_file(page, url, filename, logger)
 
-                    if not success:
-                        stats["captcha_triggered"] += 1
-                        if detect_captcha(page):
-                            if handle_captcha(page, logger):
-                                success = download_file(page, url, filename, logger)
+                    if success:
+                        add_record(record, filename, url)
+                        stats["downloaded"] += 1
+                        downloaded_files.add(filename)
+                    else:
+                        logger.error(f"下载失败（跳过）: {filename}")
+                        add_record(record, filename, url, status="failed")
+
+                    print_progress(i + 1, total, start_time, logger)
+                    i += 1
+
+                except CaptchaTriggered as e:
+                    stats["captcha_triggered"] += 1
+                    logger.warning(f"下载触发验证码拦截: {e}，开始处理...")
+
+                    # 用浏览器访问触发保护页
+                    page.goto(url)
+                    page.wait_for_load_state("networkidle")
+                    time.sleep(2)
+
+                    # 处理验证码保护
+                    if not handle_captcha_protection(page, logger):
+                        logger.error("验证码处理失败，程序退出")
+                        break
+
+                    # 重新获取下载列表
+                    logger.info("验证码已通过，重新获取下载列表...")
+                    dl_list = get_download_list(page, logger)
+                    if not dl_list:
+                        logger.warning("重新获取列表失败")
+                        break
+                    total = len(dl_list)
+                    logger.info(f"重新获取列表成功，共 {total} 个文件，从第 {i+1} 个继续")
+
+                    # 不递增i，重试当前文件
+                    continue
+
                 except Exception as e:
                     logger.error(f"下载异常: {filename} - {e}")
-                    success = False
-
-                if success:
-                    add_record(record, filename, url)
-                    stats["downloaded"] += 1
-                    downloaded_files.add(filename)
-                else:
-                    logger.error(f"下载失败（跳过）: {filename}")
                     add_record(record, filename, url, status="failed")
-
-                print_progress(i + 1, total, start_time, logger)
+                    i += 1
 
         except Exception as e:
             logger.error(f"程序异常: {e}")
