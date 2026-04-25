@@ -96,6 +96,10 @@ def recognize_captcha(image_bytes: bytes) -> str:
         model=config.LLM_CONFIG["model"],
         messages=[
             {
+                "role": "system",
+                "content": "你是一个验证码识别工具。只输出验证码内容本身，绝对禁止输出分析、推理、解释或其他任何多余文字。",
+            },
+            {
                 "role": "user",
                 "content": [
                     {"type": "text", "text": config.CAPTCHA_PROMPT},
@@ -109,7 +113,34 @@ def recognize_captcha(image_bytes: bytes) -> str:
         timeout=config.LLM_CONFIG["timeout"],
     )
 
-    result = response.choices[0].message.content.strip().replace(" ", "")
+    msg = response.choices[0].message
+    result = ""
+    if msg.content:
+        result = msg.content
+    # 兼容思考模式：content为空时从reasoning_content提取
+    elif hasattr(msg, "reasoning_content") and msg.reasoning_content:
+        import re
+        # 从推理内容中提取最后一行的短文本
+        lines = msg.reasoning_content.strip().split("\n")
+        for line in reversed(lines):
+            line = line.strip().strip("*").strip()
+            if line and len(line) <= 10:
+                result = line
+                break
+
+    result = result.replace(" ", "")
+
+    # 后处理：如果模型输出了多行或包含推理内容，只取第一行
+    lines = [l.strip() for l in result.split("\n") if l.strip() and not l.strip().startswith("*")]
+    if lines:
+        result = lines[0]
+
+    # 如果结果包含中文标点或解释性关键词，尝试提取纯验证码
+    import re
+    # 去掉常见推理前缀
+    result = re.sub(r'^(验证码|识别结果|结果|答案是?|答案)[是为：:\s]*', '', result)
+    result = result.strip('。.，,：:！!')
+
     return result
 
 
