@@ -11,7 +11,7 @@ SHARE_DATA_MAX = 600
 
 CREDENTIALS = {
     "email": "zoejoey@126.com",
-    "password": "Letmien_821229",
+    "password": "Letmein_821229",
 }
 
 LLM_CONFIG = {

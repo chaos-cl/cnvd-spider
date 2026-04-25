@@ -234,7 +234,7 @@ def login(page: Page, logger: logging.Logger) -> bool:
         else:
             page.locator("form").evaluate("el => el.submit()")
 
-        time.sleep(3)
+        time.sleep(5)
 
         try:
             current_url = page.url
@@ -243,7 +243,33 @@ def login(page: Page, logger: logging.Logger) -> bool:
             time.sleep(2)
             current_url = page.url
 
-        if "/user/login" not in current_url:
+        # 等待跳转完成：/doLogin/loginForm 是表单处理中间页，需等最终跳转
+        if "/doLogin" in current_url:
+            page.wait_for_load_state("networkidle")
+            time.sleep(2)
+            current_url = page.url
+
+        # 检查页面错误消息判断登录是否真正成功
+        try:
+            body_text = page.locator("body").inner_text()
+        except Exception:
+            page.wait_for_load_state("networkidle")
+            time.sleep(2)
+            body_text = page.locator("body").inner_text()
+
+        if "验证码不正确" in body_text:
+            logger.warning("登录验证码不正确，重试...")
+            captcha_img = page.locator("img#codeSpan")
+            if captcha_img.count() > 0:
+                captcha_img.click()
+                time.sleep(1)
+            continue
+
+        if "密码错误" in body_text or "用户不存在" in body_text:
+            logger.error("账号或密码错误")
+            return False
+
+        if "登录" not in body_text[:50] and "/user/login" not in current_url:
             logger.info(f"登录成功，当前页面: {current_url}")
             return True
 
