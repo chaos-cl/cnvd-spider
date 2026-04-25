@@ -162,7 +162,7 @@ def create_browser(playwright: sync_playwright) -> tuple:
 
 
 def handle_captcha_protection(page: Page, logger: logging.Logger) -> bool:
-    """处理访问网站时触发的验证码保护页面（非登录验证码）"""
+    """处理访问网站时触发的验证码保护页面。提交后直接导航到列表页，不等待跳转。"""
     try:
         title = page.title()
     except Exception:
@@ -190,6 +190,7 @@ def handle_captcha_protection(page: Page, logger: logging.Logger) -> bool:
         captcha_text = recognize_captcha(image_bytes)
         logger.info(f"保护验证码识别: {captcha_text}")
 
+        # 逐字输入触发JS事件
         input_box = page.locator("input[type='text']")
         input_box.click()
         input_box.fill("")
@@ -199,48 +200,22 @@ def handle_captcha_protection(page: Page, logger: logging.Logger) -> bool:
 
         time.sleep(1)
 
-        # 提交：填入后按钮会变为disabled，表示已提交
+        # 点击提交
         submit = page.locator("button:has-text('提交')")
-        is_disabled = submit.is_disabled()
-        if not is_disabled:
-            submit.click()
-            logger.info("已点击提交按钮")
-        else:
-            # 按钮已经是disabled说明之前已提交但未跳转，用JS强制提交
-            logger.info("提交按钮已disabled，用JS强制点击...")
+        try:
+            if not submit.is_disabled():
+                submit.click()
+            else:
+                page.evaluate("document.querySelector('button[type=submit]').disabled = false")
+                time.sleep(0.3)
+                submit.click()
+        except Exception:
             page.evaluate("document.querySelector('button[type=submit]').disabled = false")
-            time.sleep(0.3)
-            submit.click()
+            page.evaluate("document.querySelector('button[type=submit]').click()")
 
-        # 等待按钮变disabled（表示提交成功）
-        try:
-            submit.wait_for_element_state("disabled", timeout=5000)
-            logger.info("提交成功（按钮已disabled），直接导航继续")
-            return True
-        except Exception:
-            pass
-
-        # 如果按钮没变disabled，检查页面是否已跳转
+        logger.info("验证码已提交，直接导航到列表页...")
         time.sleep(2)
-        try:
-            new_title = page.title()
-        except Exception:
-            page.wait_for_load_state("networkidle")
-            time.sleep(2)
-            new_title = page.title()
-
-        if "验证码保护" not in new_title:
-            logger.info("保护验证码通过（页面已跳转）")
-            return True
-
-        logger.info("保护验证码错误，刷新重试...")
-        refresh = page.locator("xpath=/html/body/div[1]/div/span/a")
-        if refresh.count() > 0:
-            refresh.click()
-        else:
-            page.reload()
-            page.wait_for_load_state("networkidle")
-        time.sleep(1)
+        return True
 
     logger.error("保护验证码处理失败")
     return False
