@@ -25,7 +25,7 @@ def setup_logging() -> logging.Logger:
     file_handler.setLevel(logging.DEBUG)
 
     console_handler = logging.StreamHandler()
-    console_handler.setLevel(logging.INFO)
+    console_handler.setLevel(logging.DEBUG)
 
     formatter = logging.Formatter(
         "%(asctime)s [%(levelname)s] %(message)s", datefmt="%Y-%m-%d %H:%M:%S"
@@ -84,6 +84,7 @@ def preprocess_captcha(image_bytes: bytes) -> bytes:
 
 
 def recognize_captcha(image_bytes: bytes) -> str:
+    t0 = time.time()
     processed = preprocess_captcha(image_bytes)
 
     client = OpenAI(
@@ -141,6 +142,8 @@ def recognize_captcha(image_bytes: bytes) -> str:
     result = re.sub(r'^(验证码|识别结果|结果|答案是?|答案)[是为：:\s]*', '', result)
     result = result.strip('。.，,：:！!')
 
+    logger = logging.getLogger("cnvd_spider")
+    logger.debug(f"LLM识别耗时: {time.time()-t0:.1f}s 原始输出: [{response.choices[0].message.content}] 处理后: [{result}]")
     return result
 
 
@@ -177,20 +180,25 @@ def handle_captcha_protection(page: Page, logger: logging.Logger) -> bool:
     for attempt in range(100):
         logger.info(f"保护验证码尝试 #{attempt + 1}")
 
+        logger.debug("定位验证码图片...")
         captcha_img = page.locator("img[alt='验证码']")
         if captcha_img.count() == 0:
             captcha_img = page.locator("img[src*='captcha']")
         if captcha_img.count() == 0:
+            logger.debug("未找到验证码图片，刷新页面...")
             page.reload()
             page.wait_for_load_state("networkidle")
             time.sleep(2)
             continue
 
+        logger.debug("截取验证码图片...")
         image_bytes = captcha_img.first.screenshot()
+        logger.debug(f"验证码图片大小: {len(image_bytes)} bytes，开始识别...")
         captcha_text = recognize_captcha(image_bytes)
         logger.info(f"保护验证码识别: {captcha_text}")
 
         # 逐字输入触发JS事件
+        logger.debug("输入验证码...")
         input_box = page.locator("input[type='text']")
         input_box.click()
         input_box.fill("")
@@ -201,6 +209,7 @@ def handle_captcha_protection(page: Page, logger: logging.Logger) -> bool:
         time.sleep(1)
 
         # 点击提交
+        logger.debug("点击提交按钮...")
         submit = page.locator("button:has-text('提交')")
         try:
             if not submit.is_disabled():
@@ -212,6 +221,8 @@ def handle_captcha_protection(page: Page, logger: logging.Logger) -> bool:
         except Exception:
             page.evaluate("document.querySelector('button[type=submit]').disabled = false")
             page.evaluate("document.querySelector('button[type=submit]').click()")
+
+        logger.debug("等待验证码提交结果...")
 
         # 等待按钮变disabled（验证码正确时按钮会变为disabled或页面跳转）
         try:
