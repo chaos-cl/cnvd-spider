@@ -213,9 +213,29 @@ def handle_captcha_protection(page: Page, logger: logging.Logger) -> bool:
             page.evaluate("document.querySelector('button[type=submit]').disabled = false")
             page.evaluate("document.querySelector('button[type=submit]').click()")
 
-        logger.info("验证码已提交，直接导航到列表页...")
+        # 等待按钮变disabled（验证码正确时按钮会变为disabled）
+        try:
+            submit.wait_for_element_state("disabled", timeout=5000)
+            logger.info("验证码通过（按钮已disabled）")
+            return True
+        except Exception:
+            pass
+
+        # 按钮没变disabled，检查是否显示错误信息
         time.sleep(2)
-        return True
+        error_msg = page.locator("xpath=/html/body/div[1]/div/div")
+        if error_msg.count() > 0:
+            error_text = error_msg.first.inner_text().strip()
+            if "错误" in error_text or "不正确" in error_text:
+                logger.info(f"验证码错误: {error_text}，刷新重试...")
+                refresh = page.locator("xpath=/html/body/div[1]/div/span/a")
+                if refresh.count() > 0:
+                    refresh.click()
+                else:
+                    page.reload()
+                    page.wait_for_load_state("networkidle")
+                time.sleep(1)
+                continue
 
     logger.error("保护验证码处理失败")
     return False
