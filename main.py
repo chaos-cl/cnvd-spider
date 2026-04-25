@@ -199,18 +199,29 @@ def handle_captcha_protection(page: Page, logger: logging.Logger) -> bool:
 
         time.sleep(1)
 
-        # 提交按钮可能是disabled状态，用JS强制启用并点击
+        # 提交：填入后按钮会变为disabled，表示已提交
         submit = page.locator("button:has-text('提交')")
-        try:
-            submit.click(timeout=5000)
-        except Exception:
-            logger.info("提交按钮disabled，尝试JS强制点击...")
+        is_disabled = submit.is_disabled()
+        if not is_disabled:
+            submit.click()
+            logger.info("已点击提交按钮")
+        else:
+            # 按钮已经是disabled说明之前已提交但未跳转，用JS强制提交
+            logger.info("提交按钮已disabled，用JS强制点击...")
             page.evaluate("document.querySelector('button[type=submit]').disabled = false")
-            time.sleep(0.5)
-            submit.click(timeout=5000)
+            time.sleep(0.3)
+            submit.click()
 
-        time.sleep(3)
+        # 等待按钮变disabled（表示提交成功）
+        try:
+            submit.wait_for_element_state("disabled", timeout=5000)
+            logger.info("提交成功（按钮已disabled），直接导航继续")
+            return True
+        except Exception:
+            pass
 
+        # 如果按钮没变disabled，检查页面是否已跳转
+        time.sleep(2)
         try:
             new_title = page.title()
         except Exception:
@@ -219,7 +230,7 @@ def handle_captcha_protection(page: Page, logger: logging.Logger) -> bool:
             new_title = page.title()
 
         if "验证码保护" not in new_title:
-            logger.info("保护验证码通过")
+            logger.info("保护验证码通过（页面已跳转）")
             return True
 
         logger.info("保护验证码错误，刷新重试...")
