@@ -1,8 +1,0 @@
-[     135ms] [ERROR] Failed to load resource: the server responded with a status of 521 () @ https://www.cnvd.org.cn/user/login:0
-[     197ms] [ERROR] Failed to load resource: the server responded with a status of 521 () @ https://www.cnvd.org.cn/user/login:0
-[     348ms] [ERROR] Failed to load resource: the server responded with a status of 521 () @ https://www.cnvd.org.cn/favicon.ico:0
-[    1769ms] [ERROR] Failed to load resource: the server responded with a status of 521 () @ https://www.cnvd.org.cn/user/login:0
-[    1878ms] [ERROR] Failed to load resource: the server responded with a status of 521 () @ https://www.cnvd.org.cn/favicon.ico:0
-[  149958ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://www.cnvd.org.cn/cdn-cgi/captcha/v2/captcha/image:0
-[  181559ms] [ERROR] Failed to load resource: the server responded with a status of 521 () @ https://www.cnvd.org.cn/user/login:0
-[  230317ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://www.cnvd.org.cn/cdn-cgi/captcha/v2/captcha/image:0
