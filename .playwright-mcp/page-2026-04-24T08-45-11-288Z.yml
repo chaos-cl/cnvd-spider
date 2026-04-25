@@ -1,0 +1,16 @@
+- generic [ref=e1]:
+  - heading "本站开启了验证码保护" [level=1] [ref=e2]:
+    - img [ref=e4]
+    - text: 本站开启了验证码保护
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e7]: 请输入验证码，以继续访问
+      - img "验证码" [ref=e8]
+      - textbox [active] [ref=e9]
+      - generic [ref=e10]: 看不清？换一张
+    - button "提交验证码" [ref=e11] [cursor=pointer]
+  - paragraph [ref=e14]: client:1.192.81.138, server:c84a5e4, time:2026-04-24 16:45:15
+  - paragraph [ref=e15]:
+    - text: 如果您是网站管理员，点击这里
+    - link "查看详情" [ref=e16] [cursor=pointer]:
+      - /url: http://help.yunaq.com/faq/634/index.html

@@ -67,12 +67,30 @@ def add_record(record: dict, filename: str, url: str, status: str = "success") -
     save_record(record)
 
 
+def preprocess_captcha(image_bytes: bytes) -> bytes:
+    """验证码图片预处理：放大+灰度化"""
+    from PIL import Image
+    import io
+
+    img = Image.open(io.BytesIO(image_bytes))
+
+    width, height = img.size
+    img = img.resize((width * 2, height * 2), Image.LANCZOS)
+    img = img.convert("L")
+
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
+
+
 def recognize_captcha(image_bytes: bytes) -> str:
+    processed = preprocess_captcha(image_bytes)
+
     client = OpenAI(
         base_url=config.LLM_CONFIG["base_url"],
         api_key=config.LLM_CONFIG["api_key"],
     )
-    b64_image = base64.b64encode(image_bytes).decode("utf-8")
+    b64_image = base64.b64encode(processed).decode("utf-8")
 
     response = client.chat.completions.create(
         model=config.LLM_CONFIG["model"],
@@ -91,7 +109,7 @@ def recognize_captcha(image_bytes: bytes) -> str:
         timeout=config.LLM_CONFIG["timeout"],
     )
 
-    result = response.choices[0].message.content.strip()
+    result = response.choices[0].message.content.strip().replace(" ", "")
     return result
 
 
@@ -112,47 +130,145 @@ def create_browser(playwright: sync_playwright) -> tuple:
     return browser, context, page
 
 
+def handle_captcha_protection(page: Page, logger: logging.Logger) -> bool:
+    """处理访问网站时触发的验证码保护页面（非登录验证码）"""
+    try:
+        title = page.title()
+    except Exception:
+        page.wait_for_load_state("networkidle")
+        time.sleep(2)
+        title = page.title()
+
+    if "验证码保护" not in title:
+        return True
+
+    logger.info("遇到验证码保护页面，开始处理...")
+    for attempt in range(100):
+        logger.info(f"保护验证码尝试 #{attempt + 1}")
+
+        captcha_img = page.locator("img[alt='验证码']")
+        if captcha_img.count() == 0:
+            captcha_img = page.locator("img[src*='captcha']")
+        if captcha_img.count() == 0:
+            page.reload()
+            page.wait_for_load_state("networkidle")
+            time.sleep(2)
+            continue
+
+        image_bytes = captcha_img.first.screenshot()
+        captcha_text = recognize_captcha(image_bytes)
+        logger.info(f"保护验证码识别: {captcha_text}")
+
+        input_box = page.locator("input[type='text']")
+        input_box.fill(captcha_text)
+
+        submit = page.locator("button:has-text('提交')")
+        submit.click()
+        time.sleep(3)
+
+        try:
+            new_title = page.title()
+        except Exception:
+            page.wait_for_load_state("networkidle")
+            time.sleep(2)
+            new_title = page.title()
+
+        if "验证码保护" not in new_title:
+            logger.info("保护验证码通过")
+            return True
+
+        logger.info("保护验证码错误，刷新重试...")
+        refresh = page.locator("xpath=/html/body/div[1]/div/span/a")
+        if refresh.count() > 0:
+            refresh.click()
+        else:
+            page.reload()
+            page.wait_for_load_state("networkidle")
+        time.sleep(1)
+
+    logger.error("保护验证码处理失败")
+    return False
+
+
 def login(page: Page, logger: logging.Logger) -> bool:
     logger.info("开始登录流程...")
     page.goto(config.LOGIN_URL)
     page.wait_for_load_state("networkidle")
     time.sleep(2)
 
+    # 先处理验证码保护页面
+    if not handle_captcha_protection(page, logger):
+        return False
+
+    # 确保在登录页
+    if "/user/login" not in page.url:
+        page.goto(config.LOGIN_URL)
+        page.wait_for_load_state("networkidle")
+        time.sleep(2)
+
+    logger.info("进入登录页，开始填写表单...")
+
     for attempt in range(10):
         logger.info(f"登录尝试 #{attempt + 1}")
 
-        captcha_img = page.locator("img[src*='captcha'], img[src*='verify'], img[id*='captcha'], img[id*='verify']")
-        if captcha_img.count() == 0:
-            captcha_img = page.locator("#codeImg")
-        if captcha_img.count() == 0:
-            logger.warning("未找到验证码图片元素，尝试页面所有img...")
-            captcha_img = page.locator("img").filter(has_text="")
-            logger.info(f"页面共 {captcha_img.count()} 个img元素")
+        # 填入邮箱
+        page.fill("input#email", config.CREDENTIALS["email"])
 
+        # 先识别验证码并填入（避免后续操作导致密码清空）
+        captcha_img = page.locator("img#codeSpan")
+        if captcha_img.count() == 0:
+            captcha_img = page.locator("img[src*='myCode']")
         image_bytes = captcha_img.first.screenshot()
         captcha_text = recognize_captcha(image_bytes)
-        logger.info(f"验证码识别结果: {captcha_text}")
+        logger.info(f"登录验证码识别: {captcha_text}")
 
-        page.fill('input[name="email"], input[id="email"]', config.CREDENTIALS["email"])
-        page.fill('input[name="password"], input[id="password"]', config.CREDENTIALS["password"])
-        page.fill('input[name="code"], input[id="code"], input[name="captcha"]', captcha_text)
+        page.fill("input#myCode", captcha_text)
 
-        page.click('button[type="submit"], input[type="submit"], button:has-text("登录")')
+        # 最后填密码，填完立即提交
+        page.fill("input#password", config.CREDENTIALS["password"])
+
+        # 点击提交按钮 subForm()
+        login_btn = page.locator("a[onclick*='subForm']")
+        if login_btn.count() > 0:
+            login_btn.first.click()
+        else:
+            page.locator("form").evaluate("el => el.submit()")
+
         time.sleep(3)
 
-        current_url = page.url
+        try:
+            current_url = page.url
+        except Exception:
+            page.wait_for_load_state("networkidle")
+            time.sleep(2)
+            current_url = page.url
+
         if "/user/login" not in current_url:
             logger.info(f"登录成功，当前页面: {current_url}")
             return True
 
-        logger.warning(f"登录失败，仍在登录页: {current_url}")
+        # 检查是否又触发了保护验证码
         try:
-            captcha_img.first.click()
-            time.sleep(1)
+            title = page.title()
         except Exception:
-            page.reload()
             page.wait_for_load_state("networkidle")
             time.sleep(2)
+            title = page.title()
+
+        if "验证码保护" in title:
+            if not handle_captcha_protection(page, logger):
+                return False
+            page.goto(config.LOGIN_URL)
+            page.wait_for_load_state("networkidle")
+            time.sleep(2)
+            continue
+
+        logger.warning(f"登录失败，仍在登录页")
+        # 刷新登录验证码
+        captcha_img = page.locator("img#codeSpan")
+        if captcha_img.count() > 0:
+            captcha_img.click()
+            time.sleep(1)
 
     logger.error("登录失败，已达最大尝试次数")
     return False
@@ -216,7 +332,19 @@ def handle_captcha(page: Page, logger: logging.Logger) -> bool:
             logger.info("验证码处理成功")
             return True
 
-        logger.info("验证码验证失败，重试...")
+        logger.info("验证码验证失败，点击刷新验证码...")
+        try:
+            refresh_link = page.locator("xpath=/html/body/div[1]/div/span/a")
+            if refresh_link.count() > 0:
+                refresh_link.click()
+            else:
+                page.reload()
+                page.wait_for_load_state("networkidle")
+            time.sleep(1)
+        except Exception:
+            page.reload()
+            page.wait_for_load_state("networkidle")
+            time.sleep(2)
 
     logger.error("验证码处理失败，已达最大尝试次数")
     return False
