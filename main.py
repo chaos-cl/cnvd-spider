@@ -160,10 +160,24 @@ def handle_captcha_protection(page: Page, logger: logging.Logger) -> bool:
         logger.info(f"保护验证码识别: {captcha_text}")
 
         input_box = page.locator("input[type='text']")
-        input_box.fill(captcha_text)
+        input_box.click()
+        input_box.fill("")
+        for ch in captcha_text:
+            page.keyboard.type(ch, delay=100)
+            time.sleep(0.1)
 
+        time.sleep(1)
+
+        # 提交按钮可能是disabled状态，用JS强制启用并点击
         submit = page.locator("button:has-text('提交')")
-        submit.click()
+        try:
+            submit.click(timeout=5000)
+        except Exception:
+            logger.info("提交按钮disabled，尝试JS强制点击...")
+            page.evaluate("document.querySelector('button[type=submit]').disabled = false")
+            time.sleep(0.5)
+            submit.click(timeout=5000)
+
         time.sleep(3)
 
         try:
