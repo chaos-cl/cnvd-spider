@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vulnerabilitys><vulnerability><number>CNVD-2024-19230</number><title>龙芯浏览器存在二进制漏洞</title><serverity>高</serverity><products><product>龙芯中科技术股份有限公司 龙芯浏览器 cn.loongnix.lbrowser_3.3.1749.1-1.stable_amd64.deb</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-03-15</submitTime><openTime>2024-04-29</openTime><discovererName>北京启明星辰信息安全技术有限公司</discovererName><formalWay>厂商已提供漏洞修补方案，请关注厂商主页及时更新：&#xD;
+https://www.loongson.cn</formalWay><description>龙芯浏览器是一款浏览器。
+
+龙芯浏览器存在二进制漏洞，攻击者可利用该漏洞导致拒绝服务。</description><patchName>龙芯浏览器存在二进制漏洞的补丁</patchName><patchDescription>龙芯浏览器是一款浏览器。&#xD;
+&#xD;
+龙芯浏览器存在二进制漏洞，攻击者可利用该漏洞导致拒绝服务。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-18958</number><title>北京星网锐捷网络技术有限公司EG2000UE存在命令执行漏洞（CNVD-2024-18958）</title><serverity>高</serverity><products><product>北京星网锐捷网络技术有限公司 EG2000UE 11.1(6)B3</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-03-18</submitTime><openTime>2024-05-02</openTime><discovererName>邓俊骁</discovererName><formalWay>厂商已发布升级版本修复漏洞，请广大用户及时下载更新：&#xD;
+https://www.ruijie.com.cn/fw/rj/92357/</formalWay><description>EG2000UE是一款网关产品。
+
+北京星网锐捷网络技术有限公司EG2000UE存在命令执行漏洞，攻击者可利用该漏洞执行任意命令。</description><patchName>北京星网锐捷网络技术有限公司EG2000UE存在命令执行漏洞（CNVD-2024-18958）的补丁</patchName><patchDescription>EG2000UE是一款网关产品。&#xD;
+&#xD;
+北京星网锐捷网络技术有限公司EG2000UE存在命令执行漏洞，攻击者可利用该漏洞执行任意命令。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-18952</number><title>畅捷通T+存在命令执行漏洞（CNVD-2024-18952）</title><serverity>高</serverity><products><product>畅捷通信息技术股份有限公司 畅捷通T+ </product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-03-18</submitTime><openTime>2024-05-02</openTime><discovererName>润成安全</discovererName><formalWay>厂商已提供漏洞修补方案，建议用户下载使用：&#xD;
+https://www.chanjetvip.com/product/goods/</formalWay><description>畅捷通T+是一款新型互联网企业管理软件。
+
+畅捷通T+存在命令执行漏洞，攻击者可利用该漏洞执行任意命令。</description><patchName>畅捷通T+存在命令执行漏洞（CNVD-2024-18952）的补丁</patchName><patchDescription>畅捷通T+是一款新型互联网企业管理软件。&#xD;
+&#xD;
+畅捷通T+存在命令执行漏洞，攻击者可利用该漏洞执行任意命令。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-18262</number><title>畅捷通信息技术股份有限公司畅捷通T+云主机存在逻辑缺陷漏洞</title><serverity>中</serverity><products><product>畅捷通信息技术股份有限公司 畅捷通T+云主机 v17.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-03-19</submitTime><openTime>2024-05-03</openTime><discovererName>geccccc</discovererName><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：
+http://www.chanjet.com</formalWay><description>畅捷通信息技术股份有限公司是一家以从事软件和信息技术服务业为主的企业。
+
+畅捷通信息技术股份有限公司畅捷通T+云主机存在逻辑缺陷漏洞，攻击者可利用漏洞获取敏感信息。</description><patchName>畅捷通信息技术股份有限公司畅捷通T+云主机存在逻辑缺陷漏洞的补丁</patchName><patchDescription>畅捷通信息技术股份有限公司是一家以从事软件和信息技术服务业为主的企业。
+
+畅捷通信息技术股份有限公司畅捷通T+云主机存在逻辑缺陷漏洞，攻击者可利用漏洞获取敏感信息。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20850</number><title>武汉达梦数据库股份有限公司达梦启智大数据可视化系统存在SQL注入漏洞</title><serverity>中</serverity><products><product>武汉达梦数据库股份有限公司 达梦启智大数据可视化系统 v3.3.0-trial</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-03-20</submitTime><openTime>2024-05-04</openTime><discovererName>周经鑫</discovererName><formalWay>厂商已提供漏洞修补方案，建议用户下载使用：&#xD;
+https://www.dameng.com/list_103.html</formalWay><description>武汉达梦数据库股份有限公司成立于2000年，是国内领先的数据库产品开发服务商。
+ 	
+武汉达梦数据库股份有限公司达梦启智大数据可视化系统存在SQL注入漏洞，攻击者可利用该漏洞获取数据库敏感信息。</description><patchName>武汉达梦数据库股份有限公司达梦启智大数据可视化系统存在SQL注入漏洞的补丁</patchName><patchDescription>武汉达梦数据库股份有限公司成立于2000年，是国内领先的数据库产品开发服务商。&#xD;
+ 	&#xD;
+武汉达梦数据库股份有限公司达梦启智大数据可视化系统存在SQL注入漏洞，攻击者可利用该漏洞获取数据库敏感信息。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-21268</number><cves><cve><cveNumber>CVE-2024-26059</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-26059</cveUrl></cve></cves><title>Adobe Experience Manager跨站脚本漏洞（CNVD-2024-21268）</title><serverity>中</serverity><products><product>Adobe Adobe Experience Manager &lt;=6.5.19</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-03-21</submitTime><openTime>2024-04-30</openTime><referenceLink>https://nvd.nist.gov/vuln/detail/CVE-2024-26059</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://helpx.adobe.com/security/products/experience-manager/apsb24-05.html</formalWay><description>Adobe Experience Manager（AEM）是美国奥多比（Adobe）公司的一套可用于构建网站、移动应用程序和表单的内容管理解决方案。该方案支持移动内容管理、营销销售活动管理和多站点管理等。
+
+Adobe Experience Manager 6.5.19版本及之前版本存在跨站脚本漏洞，攻击者可利用该漏洞将恶意脚本注入易受攻击的网页中。</description><patchName>Adobe Experience Manager跨站脚本漏洞（CNVD-2024-21268）的补丁</patchName><patchDescription>Adobe Experience Manager（AEM）是美国奥多比（Adobe）公司的一套可用于构建网站、移动应用程序和表单的内容管理解决方案。该方案支持移动内容管理、营销销售活动管理和多站点管理等。&#xD;
+&#xD;
+Adobe Experience Manager 6.5.19版本及之前版本存在跨站脚本漏洞，攻击者可利用该漏洞将恶意脚本注入易受攻击的网页中。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-21267</number><cves><cve><cveNumber>CVE-2024-26094</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-26094</cveUrl></cve></cves><title>Adobe Experience Manager跨站脚本漏洞（CNVD-2024-21267）</title><serverity>中</serverity><products><product>Adobe Adobe Experience Manager &lt;=6.5.19</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-03-21</submitTime><openTime>2024-04-30</openTime><referenceLink>https://nvd.nist.gov/vuln/detail/CVE-2024-26094</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://helpx.adobe.com/security/products/experience-manager/apsb24-05.html</formalWay><description>Adobe Experience Manager（AEM）是美国奥多比（Adobe）公司的一套可用于构建网站、移动应用程序和表单的内容管理解决方案。该方案支持移动内容管理、营销销售活动管理和多站点管理等。
+
+Adobe Experience Manager 6.5.19版本及之前版本存在跨站脚本漏洞，攻击者可利用该漏洞将恶意脚本注入易受攻击的网页中。</description><patchName>Adobe Experience Manager跨站脚本漏洞（CNVD-2024-21267）的补丁</patchName><patchDescription>Adobe Experience Manager（AEM）是美国奥多比（Adobe）公司的一套可用于构建网站、移动应用程序和表单的内容管理解决方案。该方案支持移动内容管理、营销销售活动管理和多站点管理等。&#xD;
+&#xD;
+Adobe Experience Manager 6.5.19版本及之前版本存在跨站脚本漏洞，攻击者可利用该漏洞将恶意脚本注入易受攻击的网页中。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20839</number><cves><cve><cveNumber>CVE-2024-27316</cveNumber></cve></cves><title>Apache HTTP Server资源管理错误漏洞</title><serverity>高</serverity><products><product>Apache HTTP Server &lt;=2.4.58</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-09</submitTime><openTime>2024-04-29</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-27316/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://httpd.apache.org/security/vulnerabilities_24.html</formalWay><description>Apache HTTP Server是美国阿帕奇（Apache）基金会的一款开源网页服务器。该服务器具有快速、可靠且可通过简单的API进行扩充的特点。
+
+Apache HTTP Server存在资源管理错误漏洞，攻击者可利用该漏洞导致内存耗尽。</description><patchName>Apache HTTP Server资源管理错误漏洞的补丁</patchName><patchDescription>Apache HTTP Server是美国阿帕奇（Apache）基金会的一款开源网页服务器。该服务器具有快速、可靠且可通过简单的API进行扩充的特点。&#xD;
+&#xD;
+Apache HTTP Server存在资源管理错误漏洞，攻击者可利用该漏洞导致内存耗尽。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20838</number><cves><cve><cveNumber>CVE-2024-29006</cveNumber></cve></cves><title>Apache CloudStack安全绕过漏洞</title><serverity>高</serverity><products><product>Apache CloudStack &gt;=4.11.0.0，&lt;=4.18.1.0</product><product>Apache CloudStack 4.19.0.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-09</submitTime><openTime>2024-04-29</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-29006/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://lists.apache.org/thread/82f46pv7mvh95ybto5hn8wlo6g8jhjvp</formalWay><description>Apache CloudStack是美国阿帕奇（Apache）基金会的一套基础架构即服务（IaaS）云计算平台。该平台主要用于部署和管理大型虚拟机网络。
+
+Apache CloudStack存在安全绕过漏洞，该漏洞源于CloudStack管理服务器遵循x-forwarded-for HTTP标头并将其记录为API请求的源IP，攻击者可利用该漏洞导致身份验证绕过和其他操作问题。</description><patchName>Apache CloudStack安全绕过漏洞的补丁</patchName><patchDescription>Apache CloudStack是美国阿帕奇（Apache）基金会的一套基础架构即服务（IaaS）云计算平台。该平台主要用于部署和管理大型虚拟机网络。&#xD;
+&#xD;
+Apache CloudStack存在安全绕过漏洞，该漏洞源于CloudStack管理服务器遵循x-forwarded-for HTTP标头并将其记录为API请求的源IP，攻击者可利用该漏洞导致身份验证绕过和其他操作问题。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20837</number><cves><cve><cveNumber>CVE-2024-29007</cveNumber></cve></cves><title>Apache CloudStack安全绕过漏洞（CNVD-2024-20837）</title><serverity>中</serverity><products><product>Apache CloudStack 4.19.0.0</product><product>Apache CloudStack &gt;=4.9.1.0，&lt;=4.18.1.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-09</submitTime><openTime>2024-04-29</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-29007/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://lists.apache.org/thread/82f46pv7mvh95ybto5hn8wlo6g8jhjvp</formalWay><description>Apache CloudStack是美国阿帕奇（Apache）基金会的一套基础架构即服务（IaaS）云计算平台。该平台主要用于部署和管理大型虚拟机网络。
+
+Apache CloudStack存在安全绕过漏洞，该漏洞源于使用下载模板或ISO时遵循外部服务器提供的301 HTTP重定向，攻击者可利用该漏洞向受限或随机资源发出请求。</description><patchName>Apache CloudStack安全绕过漏洞（CNVD-2024-20837）的补丁</patchName><patchDescription>Apache CloudStack是美国阿帕奇（Apache）基金会的一套基础架构即服务（IaaS）云计算平台。该平台主要用于部署和管理大型虚拟机网络。&#xD;
+&#xD;
+Apache CloudStack存在安全绕过漏洞，该漏洞源于使用下载模板或ISO时遵循外部服务器提供的301 HTTP重定向，攻击者可利用该漏洞向受限或随机资源发出请求。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20836</number><cves><cve><cveNumber>CVE-2024-29008</cveNumber></cve></cves><title>Apache CloudStack输入验证错误漏洞（CNVD-2024-20836）</title><serverity>高</serverity><products><product>Apache CloudStack 4.19.0.0</product><product>Apache CloudStack &gt;=4.14.0.0，&lt;=4.18.1.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-09</submitTime><openTime>2024-04-29</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-29008/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://lists.apache.org/thread/82f46pv7mvh95ybto5hn8wlo6g8jhjvp</formalWay><description>Apache CloudStack是美国阿帕奇（Apache）基金会的一套基础架构即服务（IaaS）云计算平台。该平台主要用于部署和管理大型虚拟机网络。
+
+Apache CloudStack存在输入验证错误漏洞，攻击者可利用该漏洞在常规VM实例中附加主机设备，访问底层网络和存储基础设施资源，并访问本地存储上的任何VM实例磁盘。</description><patchName>Apache CloudStack输入验证错误漏洞（CNVD-2024-20836）的补丁</patchName><patchDescription>Apache CloudStack是美国阿帕奇（Apache）基金会的一套基础架构即服务（IaaS）云计算平台。该平台主要用于部署和管理大型虚拟机网络。&#xD;
+&#xD;
+Apache CloudStack存在输入验证错误漏洞，攻击者可利用该漏洞在常规VM实例中附加主机设备，访问底层网络和存储基础设施资源，并访问本地存储上的任何VM实例磁盘。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20834</number><cves><cve><cveNumber>CVE-2024-31309</cveNumber></cve></cves><title>Apache Traffic Server输入验证错误漏洞（CNVD-2024-20834）</title><serverity>中</serverity><products><product>Apache Traffic Server &gt;=8.0.0，&lt;=8.1.9</product><product>Apache Traffic Server &gt;=9.0.0，&lt;=9.2.3</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-09</submitTime><openTime>2024-04-29</openTime><referenceLink>https://access.redhat.com/security/cve/cve-2024-31309</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://lists.apache.org/thread/f9qh3g3jvy153wh82pz4onrfj1wh13kc</formalWay><description>Apache Traffic Server（ATS）是美国阿帕奇（Apache）基金会的一套可扩展的HTTP代理和缓存服务器。
+
+Apache Traffic Server存在输入验证错误漏洞，该漏洞源于HTTP/2协议栈中的延续帧泛滥，攻击者可利用该漏洞导致拒绝服务条件。</description><patchName>Apache Traffic Server输入验证错误漏洞（CNVD-2024-20834）的补丁</patchName><patchDescription>Apache Traffic Server（ATS）是美国阿帕奇（Apache）基金会的一套可扩展的HTTP代理和缓存服务器。&#xD;
+&#xD;
+Apache Traffic Server存在输入验证错误漏洞，该漏洞源于HTTP/2协议栈中的延续帧泛滥，攻击者可利用该漏洞导致拒绝服务条件。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-21266</number><cves><cve><cveNumber>CVE-2024-23671</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-23671</cveUrl></cve></cves><title>Fortinet FortiSandbox路径遍历漏洞（CNVD-2024-21266）</title><serverity>高</serverity><products><product>Fortinet FortiSandbox &gt;=4.0.0，&lt;=4.0.4</product><product>Fortinet FortiSandbox &gt;=4.2.0，&lt;=4.2.6</product><product>Fortinet FortiSandbox &gt;=4.4.0，&lt;=4.4.3</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-12</submitTime><openTime>2024-04-30</openTime><referenceLink>https://nvd.nist.gov/vuln/detail/CVE-2024-23671</referenceLink><formalWay>目前厂商已发布升级补丁以修复漏洞，详情请关注厂商主页：&#xD;
+https://www.fortiguard.com/psirt/FG-IR-23-454</formalWay><description>Fortinet FortiSandbox是美国飞塔（Fortinet）公司的一款APT（高级持续性威胁）防护设备。该设备提供双重沙盒技术、动态威胁智能系统、实时控制面板和报告等功能。
+
+Fortinet FortiSandbox存在路径遍历漏洞，攻击者可利用该漏洞执行未经授权的代码或通过精心设计的HTTP请求发出命令。</description><patchName>Fortinet FortiSandbox路径遍历漏洞（CNVD-2024-21266）的补丁</patchName><patchDescription>Fortinet FortiSandbox是美国飞塔（Fortinet）公司的一款APT（高级持续性威胁）防护设备。该设备提供双重沙盒技术、动态威胁智能系统、实时控制面板和报告等功能。&#xD;
+&#xD;
+Fortinet FortiSandbox存在路径遍历漏洞，攻击者可利用该漏洞执行未经授权的代码或通过精心设计的HTTP请求发出命令。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20817</number><cves><cve><cveNumber>CVE-2024-21090</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-21090</cveUrl></cve></cves><title>Oracle MySQL拒绝服务漏洞（CNVD-2024-20817）</title><serverity>高</serverity><products><product>Oracle MySQL &lt;=8.3.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-18</submitTime><openTime>2024-04-30</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-21090/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://www.oracle.com/security-alerts/cpuapr2024.html</formalWay><description>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。
+
+Oracle MySQL的MySQL Connectors存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。</description><patchName>Oracle MySQL拒绝服务漏洞（CNVD-2024-20817）的补丁</patchName><patchDescription>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。&#xD;
+&#xD;
+Oracle MySQL的MySQL Connectors存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20816</number><cves><cve><cveNumber>CVE-2024-21047</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-21047</cveUrl></cve></cves><title>Oracle MySQL拒绝服务漏洞（CNVD-2024-20816）</title><serverity>中</serverity><products><product>Oracle MySQL &lt;=8.0.36</product><product>Oracle MySQL &lt;=8.3.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-18</submitTime><openTime>2024-04-30</openTime><referenceLink>https://nvd.nist.gov/vuln/detail/CVE-2024-21047</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://www.oracle.com/security-alerts/cpuapr2024.html</formalWay><description>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。
+
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。</description><patchName>Oracle MySQL拒绝服务漏洞（CNVD-2024-20816）的补丁</patchName><patchDescription>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。&#xD;
+&#xD;
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20815</number><cves><cve><cveNumber>CVE-2024-21015</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-21015</cveUrl></cve></cves><title>Oracle MySQL拒绝服务漏洞（CNVD-2024-20815）</title><serverity>中</serverity><products><product>Oracle Mysql &lt;=8.0.34</product><product>Oracle MySQL &lt;=8.3.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-18</submitTime><openTime>2024-04-30</openTime><referenceLink>https://nvd.nist.gov/vuln/detail/CVE-2024-21015</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://www.oracle.com/security-alerts/cpuapr2024.html</formalWay><description>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。
+
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。</description><patchName>Oracle MySQL拒绝服务漏洞（CNVD-2024-20815）的补丁</patchName><patchDescription>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。&#xD;
+&#xD;
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20814</number><cves><cve><cveNumber>CVE-2024-20998</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-20998</cveUrl></cve></cves><title>Oracle MySQL拒绝服务漏洞（CNVD-2024-20814）</title><serverity>中</serverity><products><product>Oracle MySQL &lt;=8.0.36</product><product>Oracle MySQL &lt;=8.3.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-18</submitTime><openTime>2024-04-30</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-20998/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://www.oracle.com/security-alerts/cpuapr2024.html</formalWay><description>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。
+
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。</description><patchName>Oracle MySQL拒绝服务漏洞（CNVD-2024-20814）的补丁</patchName><patchDescription>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。&#xD;
+&#xD;
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20813</number><cves><cve><cveNumber>CVE-2024-21087</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-21087</cveUrl></cve></cves><title>Oracle MySQL拒绝服务漏洞（CNVD-2024-20813）</title><serverity>中</serverity><products><product>Oracle MySQL &lt;=8.0.36</product><product>Oracle MySQL &lt;=8.3.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-18</submitTime><openTime>2024-04-30</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-21087/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://www.oracle.com/security-alerts/cpuapr2024.html</formalWay><description>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。
+
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。</description><patchName>Oracle MySQL拒绝服务漏洞（CNVD-2024-20813）的补丁</patchName><patchDescription>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。&#xD;
+&#xD;
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20812</number><cves><cve><cveNumber>CVE-2024-21050</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-21050</cveUrl></cve></cves><title>Oracle MySQL拒绝服务漏洞（CNVD-2024-20812）</title><serverity>中</serverity><products><product>Oracle Mysql &lt;=8.0.34</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-18</submitTime><openTime>2024-04-30</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-21050/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://www.oracle.com/security-alerts/cpuapr2024.html</formalWay><description>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。
+
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。</description><patchName>Oracle MySQL拒绝服务漏洞（CNVD-2024-20812）的补丁</patchName><patchDescription>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。&#xD;
+&#xD;
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20811</number><cves><cve><cveNumber>CVE-2024-21054</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-21054</cveUrl></cve></cves><title>Oracle MySQL拒绝服务漏洞（CNVD-2024-20811）</title><serverity>中</serverity><products><product>Oracle MySQL &lt;=8.0.36</product><product>Oracle MySQL &lt;=8.3.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-18</submitTime><openTime>2024-04-30</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-21054/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://www.oracle.com/security-alerts/cpuapr2024.html</formalWay><description>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。
+
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。</description><patchName>Oracle MySQL拒绝服务漏洞（CNVD-2024-20811）的补丁</patchName><patchDescription>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。&#xD;
+&#xD;
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20810</number><cves><cve><cveNumber>CVE-2024-21057</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-21057</cveUrl></cve></cves><title>Oracle MySQL拒绝服务漏洞（CNVD-2024-20810）</title><serverity>中</serverity><products><product>Oracle Mysql &lt;=8.0.35</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-18</submitTime><openTime>2024-04-30</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-21057/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://www.oracle.com/security-alerts/cpuapr2024.html</formalWay><description>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。
+
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。</description><patchName>Oracle MySQL拒绝服务漏洞（CNVD-2024-20810）的补丁</patchName><patchDescription>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。&#xD;
+&#xD;
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20809</number><cves><cve><cveNumber>CVE-2024-21053</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-21053</cveUrl></cve></cves><title>Oracle MySQL拒绝服务漏洞（CNVD-2024-20809）</title><serverity>中</serverity><products><product>Oracle Mysql &lt;=8.0.34</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-18</submitTime><openTime>2024-04-30</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-21053/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://www.oracle.com/security-alerts/cpuapr2024.html</formalWay><description>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。
+
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。</description><patchName>Oracle MySQL拒绝服务漏洞（CNVD-2024-20809）的补丁</patchName><patchDescription>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。&#xD;
+&#xD;
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20808</number><cves><cve><cveNumber>CVE-2024-21060</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-21060</cveUrl></cve></cves><title>Oracle MySQL拒绝服务漏洞（CNVD-2024-20808）</title><serverity>中</serverity><products><product>Oracle MySQL &lt;=8.0.36</product><product>Oracle MySQL &lt;=8.3.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-18</submitTime><openTime>2024-04-30</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-21060/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://www.oracle.com/security-alerts/cpuapr2024.html</formalWay><description>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。
+
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。</description><patchName>Oracle MySQL拒绝服务漏洞（CNVD-2024-20808）的补丁</patchName><patchDescription>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。&#xD;
+&#xD;
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20807</number><cves><cve><cveNumber>CVE-2024-21061</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-21061</cveUrl></cve></cves><title>Oracle MySQL拒绝服务漏洞（CNVD-2024-20807）</title><serverity>中</serverity><products><product>Oracle Mysql &lt;=8.0.35</product><product>Oracle Mysql &lt;=8.2.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-18</submitTime><openTime>2024-04-30</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-21061/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://www.oracle.com/security-alerts/cpuapr2024.html</formalWay><description>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。
+
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。</description><patchName>Oracle MySQL拒绝服务漏洞（CNVD-2024-20807）的补丁</patchName><patchDescription>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。&#xD;
+&#xD;
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20806</number><cves><cve><cveNumber>CVE-2024-21069</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-21069</cveUrl></cve></cves><title>Oracle MySQL拒绝服务漏洞（CNVD-2024-20806）</title><serverity>中</serverity><products><product>Oracle MySQL &lt;=8.0.36</product><product>Oracle MySQL &lt;=8.3.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-18</submitTime><openTime>2024-04-30</openTime><referenceLink>https://nvd.nist.gov/vuln/detail/CVE-2024-21069</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://www.oracle.com/security-alerts/cpuapr2024.html</formalWay><description>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。
+
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。</description><patchName>Oracle MySQL拒绝服务漏洞（CNVD-2024-20806）的补丁</patchName><patchDescription>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。&#xD;
+&#xD;
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20805</number><cves><cve><cveNumber>CVE-2024-20993</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2024-20993</cveUrl></cve></cves><title>Oracle MySQL拒绝服务漏洞（CNVD-2024-20805）</title><serverity>中</serverity><products><product>Oracle Mysql &lt;=8.0.35</product><product>Oracle Mysql &lt;=8.2.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-18</submitTime><openTime>2024-04-30</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-20993/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://www.oracle.com/security-alerts/cpuapr2024.html</formalWay><description>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。
+
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。</description><patchName>Oracle MySQL拒绝服务漏洞（CNVD-2024-20805）的补丁</patchName><patchDescription>Oracle MySQL是美国甲骨文（Oracle）公司的一套开源的关系数据库管理系统。&#xD;
+&#xD;
+Oracle MySQL的MySQL Server存在安全漏洞。攻击者可利用该漏洞导致MySQL服务器挂起或频繁重复崩溃。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20804</number><cves><cve><cveNumber>CVE-2024-31869</cveNumber></cve></cves><title>Apache Airflow信息泄露漏洞（CNVD-2024-20804）</title><serverity>中</serverity><products><product>Apache Airflow &gt;=2.7.0，&lt;=2.8.4</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-22</submitTime><openTime>2024-04-29</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-31869/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://lists.apache.org/thread/pz6vg7wcjk901rmsgt86h76g6kfcgtk3</formalWay><description>Apache Airflow是美国阿帕奇（Apache）基金会的一套用于创建、管理和监控工作流程的开源平台。该平台具有可扩展和动态监控等特点。
+
+Apache Airflow 2.7.0到2.8.4版本存在信息泄露漏洞，该漏洞源于当non-sensitive-only设置为webserver.expose_config时，经过身份验证的攻击者可利用该漏洞通过配置UI页面查看敏感信息。</description><patchName>Apache Airflow信息泄露漏洞（CNVD-2024-20804）的补丁</patchName><patchDescription>Apache Airflow是美国阿帕奇（Apache）基金会的一套用于创建、管理和监控工作流程的开源平台。该平台具有可扩展和动态监控等特点。&#xD;
+&#xD;
+Apache Airflow 2.7.0到2.8.4版本存在信息泄露漏洞，该漏洞源于当non-sensitive-only设置为webserver.expose_config时，经过身份验证的攻击者可利用该漏洞通过配置UI页面查看敏感信息。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20803</number><cves><cve><cveNumber>CVE-2024-27348</cveNumber></cve></cves><title>Apache HugeGraph-Server命令执行漏洞</title><serverity>高</serverity><products><product>Apache HugeGraph-Server &gt;=1.0.0，&lt;1.3.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-24</submitTime><openTime>2024-04-29</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-27348/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://hugegraph.apache.org/docs/download/download/</formalWay><description>Apache HugeGraph是美国阿帕奇（Apache）基金会的一个速度快、可扩展性强的图形数据库。
+
+Apache HugeGraph-Server存在命令执行漏洞，攻击者可利用该漏洞在系统上执行任意命令。</description><patchName>Apache HugeGraph-Server命令执行漏洞的补丁</patchName><patchDescription>Apache HugeGraph是美国阿帕奇（Apache）基金会的一个速度快、可扩展性强的图形数据库。&#xD;
+&#xD;
+Apache HugeGraph-Server存在命令执行漏洞，攻击者可利用该漏洞在系统上执行任意命令。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20802</number><cves><cve><cveNumber>CVE-2024-27349</cveNumber></cve></cves><title>Apache HugeGraph-Server安全绕过漏洞</title><serverity>高</serverity><products><product>Apache HugeGraph-Server &gt;=1.0.0，&lt;1.3.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-24</submitTime><openTime>2024-04-29</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-27349/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://hugegraph.apache.org/docs/download/download/</formalWay><description>Apache HugeGraph-Server是美国阿帕奇（Apache）基金会的一个速度快、可扩展性强的图形数据库。
+
+Apache HugeGraph-Server存在安全绕过漏洞，攻击者可利用该漏洞通过发送特制请求，以认证模式绕过白名单。</description><patchName>Apache HugeGraph-Server安全绕过漏洞的补丁</patchName><patchDescription>Apache HugeGraph-Server是美国阿帕奇（Apache）基金会的一个速度快、可扩展性强的图形数据库。&#xD;
+&#xD;
+Apache HugeGraph-Server存在安全绕过漏洞，攻击者可利用该漏洞通过发送特制请求，以认证模式绕过白名单。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20801</number><cves><cve><cveNumber>CVE-2024-27347</cveNumber></cve></cves><title>Apache HugeGraph-Hubble服务器端请求伪造漏洞</title><serverity>高</serverity><products><product>Apache HugeGraph-Hubble &gt;=1.0.0，&lt;1.3.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-24</submitTime><openTime>2024-04-29</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-27347/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://hugegraph.apache.org/docs/download/download/</formalWay><description>Apache HugeGraph是美国阿帕奇（Apache）基金会的一个速度快、可扩展性强的图形数据库。
+
+Apache HugeGraph-Hubble存在服务器端请求伪造漏洞，攻击者可利用该漏洞通过使用特制的参数进行SSRF攻击。</description><patchName>Apache HugeGraph-Hubble服务器端请求伪造漏洞的补丁</patchName><patchDescription>Apache HugeGraph是美国阿帕奇（Apache）基金会的一个速度快、可扩展性强的图形数据库。&#xD;
+&#xD;
+Apache HugeGraph-Hubble存在服务器端请求伪造漏洞，攻击者可利用该漏洞通过使用特制的参数进行SSRF攻击。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-20800</number><cves><cve><cveNumber>CVE-2024-29733</cveNumber></cve></cves><title>Apache Airflow FTP Provider信任管理问题漏洞</title><serverity>高</serverity><products><product>Apache Airflow FTP Provider &lt;3.7.0</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-04-24</submitTime><openTime>2024-04-29</openTime><referenceLink>https://cxsecurity.com/cveshow/CVE-2024-29733/</referenceLink><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://lists.apache.org/thread/265t5zbmtjs6h9fkw52wtp03nsbplky2</formalWay><description>Apache Airflow是美国阿帕奇（Apache）基金会的一套用于创建、管理和监控工作流程的开源平台。该平台具有可扩展和动态监控等特点。
+
+Apache Airflow FTP Provider 3.7.0之前版本存在信任管理问题漏洞，该漏洞源于缺乏完整的证书验证，攻击者可利用该漏洞绕过保护机制。</description><patchName>Apache Airflow FTP Provider信任管理问题漏洞的补丁</patchName><patchDescription>Apache Airflow是美国阿帕奇（Apache）基金会的一套用于创建、管理和监控工作流程的开源平台。该平台具有可扩展和动态监控等特点。&#xD;
+&#xD;
+Apache Airflow FTP Provider 3.7.0之前版本存在信任管理问题漏洞，该漏洞源于缺乏完整的证书验证，攻击者可利用该漏洞绕过保护机制。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability></vulnerabilitys>

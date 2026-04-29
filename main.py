@@ -224,30 +224,44 @@ def handle_captcha_protection(page: Page, logger: logging.Logger) -> bool:
 
         logger.debug("等待验证码提交结果...")
 
-        # 等待按钮变disabled（验证码正确时按钮会变为disabled或页面跳转）
+        # 等待页面可能发生的跳转
+        time.sleep(1)
         try:
-            submit.wait_for_element_state("disabled", timeout=5000)
-            logger.info("验证码通过（按钮已disabled）")
-            return True
+            page.wait_for_load_state("networkidle", timeout=5000)
         except Exception:
-            # 按钮可能因页面跳转而消失，检查是否已离开验证码页面
-            try:
-                current_title = page.title()
-            except Exception:
-                page.wait_for_load_state("networkidle")
-                time.sleep(2)
-                current_title = page.title()
+            pass
 
-            if "验证码保护" not in current_title:
-                logger.info(f"验证码通过（页面已跳转到: {page.url}）")
+        # 检查是否已离开验证码保护页面
+        try:
+            current_title = page.title()
+            current_url = page.url
+        except Exception:
+            page.wait_for_load_state("networkidle")
+            time.sleep(1)
+            current_title = page.title()
+            current_url = page.url
+
+        logger.debug(f"提交后状态 - URL: {current_url}, 标题: {current_title}")
+
+        if "验证码保护" not in current_title:
+            logger.info(f"验证码通过（页面已跳转到: {current_url}）")
+            return True
+
+        # 仍在验证码页面，检查按钮是否disabled
+        try:
+            submit = page.locator("button:has-text('提交')")
+            if submit.count() > 0 and submit.is_disabled():
+                logger.info("验证码通过（按钮已disabled）")
                 return True
+        except Exception:
+            pass
 
         # 仍在验证码页面，检查是否显示错误信息
         time.sleep(1)
         error_msg = page.locator("xpath=/html/body/div[1]/div/div")
         if error_msg.count() > 0:
             error_text = error_msg.first.inner_text().strip()
-            if "错误" in error_text or "不正确" in error_text:
+            if "错误" in error_text or "不正确" in error_text or "过期" in error_text:
                 logger.info(f"验证码错误: {error_text}，刷新重试...")
                 refresh = page.locator("xpath=/html/body/div[1]/div/span/a")
                 if refresh.count() > 0:
@@ -279,18 +293,40 @@ def login(page: Page, logger: logging.Logger) -> bool:
         time.sleep(2)
 
     logger.info("进入登录页，开始填写表单...")
+    page.wait_for_load_state("networkidle")
+    time.sleep(2)
 
     for attempt in range(10):
         logger.info(f"登录尝试 #{attempt + 1}")
 
+        # 检查是否又触发了保护验证码
+        try:
+            current_title = page.title()
+        except Exception:
+            page.wait_for_load_state("networkidle")
+            time.sleep(2)
+            current_title = page.title()
+        if "验证码保护" in current_title:
+            logger.info("登录页触发保护验证码，重新处理...")
+            if not handle_captcha_protection(page, logger):
+                return False
+            page.goto(config.LOGIN_URL)
+            page.wait_for_load_state("networkidle")
+            time.sleep(2)
+            continue
+
         # 填入邮箱
+        logger.debug("填写邮箱...")
         page.fill("input#email", config.CREDENTIALS["email"])
 
         # 先识别验证码并填入（避免后续操作导致密码清空）
+        logger.debug("截取登录验证码...")
         captcha_img = page.locator("img#codeSpan")
         if captcha_img.count() == 0:
             captcha_img = page.locator("img[src*='myCode']")
+        logger.debug(f"找到验证码图片: {captcha_img.count()} 个")
         image_bytes = captcha_img.first.screenshot()
+        logger.debug(f"验证码图片大小: {len(image_bytes)} bytes，开始识别...")
         captcha_text = recognize_captcha(image_bytes)
         logger.info(f"登录验证码识别: {captcha_text}")
 
@@ -624,8 +660,12 @@ def main():
                     logger.warning(f"下载触发验证码拦截: {e}，开始处理...")
 
                     # 用浏览器访问触发保护页
-                    page.goto(url)
-                    page.wait_for_load_state("networkidle")
+                    try:
+                        page.goto(url, timeout=60000)
+                        page.wait_for_load_state("networkidle", timeout=60000)
+                    except Exception:
+                        logger.warning("导航到下载URL超时，尝试继续...")
+                        page.wait_for_load_state("networkidle", timeout=10000)
                     time.sleep(2)
 
                     # 处理验证码保护

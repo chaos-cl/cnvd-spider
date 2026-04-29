@@ -1,0 +1,11 @@
+[project]
+name = "cnvd-spider"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "ddddocr>=1.6.1",
+    "opencv-python-headless>=4.13.0.92",
+    "playwright>=1.58.0",
+    "requests>=2.33.1",
+]

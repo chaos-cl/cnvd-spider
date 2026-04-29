@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vulnerabilitys><vulnerability><number>CNVD-2024-08545</number><cves><cve><cveNumber>CVE-2022-35447</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2022-35447</cveUrl></cve></cves><title>OTFCC缓冲区溢出漏洞（CNVD-2024-08545）</title><serverity>高</serverity><products><product>OTFCC OTFCC 0.10.4</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2022-08-19</submitTime><openTime>2024-02-18</openTime><referenceLink>https://cvjark.github.io/2022/07/06/CVE-2022-33047/</referenceLink><formalWay>厂商尚未提供漏洞修复方案，请关注厂商主页更新：&#xD;
+https://github.com/caryll/otfcc</formalWay><description>OTFCC是Caryll开源的一个C库和实用程序。用于解析和编写OpenType字体文件。
+
+OTFCC 0.10.4版本存在缓冲区溢出漏洞，该漏洞源于/release-x64/otfccdump+0x6b04de文件中对用户提供的数据缺乏适当的验证，攻击者可利用该漏洞导致程序崩溃。</description></vulnerability><vulnerability><number>CNVD-2024-08544</number><cves><cve><cveNumber>CVE-2022-35463</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2022-35463</cveUrl></cve></cves><title>OTFCC缓冲区溢出漏洞（CNVD-2024-08544）</title><serverity>高</serverity><products><product>OTFCC OTFCC 0.10.4</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2022-08-19</submitTime><openTime>2024-02-18</openTime><referenceLink>https://cvjark.github.io/2022/07/06/CVE-2022-33047/</referenceLink><formalWay>厂商尚未提供漏洞修复方案，请关注厂商主页更新：&#xD;
+https://github.com/caryll/otfcc</formalWay><description>OTFCC是Caryll开源的一个C库和实用程序。用于解析和编写OpenType字体文件。
+
+OTFCC 0.10.4版本存在缓冲区溢出漏洞，该漏洞源于/release-x64/otfccdump+0x6b0478文件中对用户提供的数据缺乏适当的验证，攻击者可利用该漏洞导致程序崩溃。</description></vulnerability><vulnerability><number>CNVD-2024-08543</number><cves><cve><cveNumber>CVE-2022-35449</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2022-35449</cveUrl></cve></cves><title>OTFCC缓冲区溢出漏洞（CNVD-2024-08543）</title><serverity>高</serverity><products><product>OTFCC OTFCC 0.10.4</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2022-08-19</submitTime><openTime>2024-02-18</openTime><referenceLink>https://cvjark.github.io/2022/07/06/CVE-2022-33047/</referenceLink><formalWay>厂商尚未提供漏洞修复方案，请关注厂商主页更新：&#xD;
+https://github.com/caryll/otfcc</formalWay><description>OTFCC是Caryll开源的一个C库和实用程序。用于解析和编写OpenType字体文件。
+
+OTFCC 0.10.4版本存在缓冲区溢出漏洞，该漏洞源于/release-x64/otfccdump+0x6b0466文件中对用户提供的数据缺乏适当的验证，攻击者可利用该漏洞导致程序崩溃。</description></vulnerability><vulnerability><number>CNVD-2024-08542</number><cves><cve><cveNumber>CVE-2022-35451</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2022-35451</cveUrl></cve></cves><title>OTFCC缓冲区溢出漏洞（CNVD-2024-08542）</title><serverity>高</serverity><products><product>OTFCC OTFCC 0.10.4</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2022-08-19</submitTime><openTime>2024-02-18</openTime><referenceLink>https://cvjark.github.io/2022/07/06/CVE-2022-33047/</referenceLink><formalWay>厂商尚未提供漏洞修复方案，请关注厂商主页更新：&#xD;
+https://github.com/caryll/otfcc</formalWay><description>OTFCC是Caryll开源的一个C库和实用程序。用于解析和编写OpenType字体文件。
+
+OTFCC 0.10.4版本存在缓冲区溢出漏洞，该漏洞源于/release-x64/otfccdump+0x6b03b5文件中对用户提供的数据缺乏适当的验证，攻击者可利用该漏洞导致程序崩溃。</description></vulnerability><vulnerability><number>CNVD-2024-08541</number><cves><cve><cveNumber>CVE-2022-35470</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2022-35470</cveUrl></cve></cves><title>OTFCC缓冲区溢出漏洞（CNVD-2024-08541）</title><serverity>高</serverity><products><product>OTFCC OTFCC 0.10.4</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2022-08-19</submitTime><openTime>2024-02-18</openTime><referenceLink>https://cvjark.github.io/2022/07/06/CVE-2022-33047/</referenceLink><formalWay>厂商尚未提供漏洞修复方案，请关注厂商主页更新：&#xD;
+https://github.com/caryll/otfcc</formalWay><description>OTFCC是Caryll开源的一个C库和实用程序。用于解析和编写OpenType字体文件。
+
+OTFCC 0.10.4版本存在缓冲区溢出漏洞，该漏洞源于/release-x64/otfccdump+0x65fc97文件中对用户提供的数据缺乏适当的验证，攻击者可利用该漏洞导致程序崩溃。</description></vulnerability><vulnerability><number>CNVD-2024-08540</number><cves><cve><cveNumber>CVE-2022-35482</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2022-35482</cveUrl></cve></cves><title>OTFCC缓冲区溢出漏洞（CNVD-2024-08540）</title><serverity>高</serverity><products><product>OTFCC OTFCC 0.10.4</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2022-08-19</submitTime><openTime>2024-02-18</openTime><referenceLink>https://cvjark.github.io/2022/07/06/CVE-2022-33047/</referenceLink><formalWay>厂商尚未提供漏洞修复方案，请关注厂商主页更新：&#xD;
+https://github.com/caryll/otfcc</formalWay><description>OTFCC是Caryll开源的一个C库和实用程序。用于解析和编写OpenType字体文件。
+
+OTFCC 0.10.4版本存在缓冲区溢出漏洞，该漏洞源于/release-x64/otfccdump+0x65f724文件中存在分段违规问题，攻击者可利用该漏洞导致程序崩溃。</description></vulnerability><vulnerability><number>CNVD-2024-08539</number><cves><cve><cveNumber>CVE-2022-35460</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2022-35460</cveUrl></cve></cves><title>OTFCC缓冲区溢出漏洞（CNVD-2024-08539）</title><serverity>高</serverity><products><product>OTFCC OTFCC 0.10.4</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2022-08-19</submitTime><openTime>2024-02-18</openTime><referenceLink>https://cvjark.github.io/2022/07/06/CVE-2022-33047/</referenceLink><formalWay>厂商尚未提供漏洞修复方案，请关注厂商主页更新：&#xD;
+https://github.com/caryll/otfcc</formalWay><description>OTFCC是Caryll开源的一个C库和实用程序。用于解析和编写OpenType字体文件。
+
+OTFCC 0.10.4版本存在缓冲区溢出漏洞，该漏洞源于/release-x64/otfccdump+0x61731f文件中对用户提供的数据缺乏适当的验证，攻击者可利用该漏洞导致程序崩溃。</description></vulnerability><vulnerability><number>CNVD-2024-08538</number><cves><cve><cveNumber>CVE-2022-35464</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2022-35464</cveUrl></cve></cves><title>OTFCC缓冲区溢出漏洞（CNVD-2024-08538）</title><serverity>高</serverity><products><product>OTFCC OTFCC 0.10.4</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2022-08-19</submitTime><openTime>2024-02-18</openTime><referenceLink>https://cvjark.github.io/2022/07/06/CVE-2022-33047/</referenceLink><formalWay>厂商尚未提供漏洞修复方案，请关注厂商主页更新：&#xD;
+https://github.com/caryll/otfcc</formalWay><description>OTFCC是Caryll开源的一个C库和实用程序。用于解析和编写OpenType字体文件。
+
+OTFCC 0.10.4版本存在缓冲区溢出漏洞，该漏洞源于/release-x64/otfccdump+0x6171b2文件中对用户提供的数据缺乏适当的验证，攻击者可利用该漏洞导致程序崩溃。</description></vulnerability><vulnerability><number>CNVD-2024-08537</number><cves><cve><cveNumber>CVE-2022-35456</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2022-35456</cveUrl></cve></cves><title>OTFCC缓冲区溢出漏洞（CNVD-2024-08537）</title><serverity>高</serverity><products><product>OTFCC OTFCC 0.10.4</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2022-08-19</submitTime><openTime>2024-02-18</openTime><referenceLink>https://cvjark.github.io/2022/07/06/CVE-2022-33047/</referenceLink><formalWay>厂商尚未提供漏洞修复方案，请关注厂商主页更新：&#xD;
+https://github.com/caryll/otfcc</formalWay><description>OTFCC是Caryll开源的一个C库和实用程序。用于解析和编写OpenType字体文件。
+
+OTFCC 0.10.4版本存在缓冲区溢出漏洞，该漏洞源于/release-x64/otfccdump+0x617087文件中对用户提供的数据缺乏适当的验证，攻击者可利用该漏洞导致程序崩溃。</description></vulnerability><vulnerability><number>CNVD-2024-08536</number><cves><cve><cveNumber>CVE-2022-35483</cveNumber><cveUrl>https://nvd.nist.gov/vuln/detail/CVE-2022-35483</cveUrl></cve></cves><title>OTFCC缓冲区溢出漏洞（CNVD-2024-08536）</title><serverity>高</serverity><products><product>OTFCC OTFCC 0.10.4</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2022-08-19</submitTime><openTime>2024-02-18</openTime><referenceLink>https://cvjark.github.io/2022/07/06/CVE-2022-33047/</referenceLink><formalWay>厂商尚未提供漏洞修复方案，请关注厂商主页更新：&#xD;
+https://github.com/caryll/otfcc</formalWay><description>OTFCC是Caryll开源的一个C库和实用程序。用于解析和编写OpenType字体文件。
+
+OTFCC 0.10.4版本存在缓冲区溢出漏洞，该漏洞源于/release-x64/otfccdump+0x5266a8文件中存在分段违规问题，攻击者可利用该漏洞导致程序崩溃。</description></vulnerability><vulnerability><number>CNVD-2024-08160</number><title>北京亿赛通科技发展有限责任公司电子文档安全管理系统存在任意文件读取漏洞（CNVD-2024-08160）</title><serverity>低</serverity><products><product>北京亿赛通科技发展有限责任公司 电子文档安全管理系统 V5.6.2.126.139</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-01-03</submitTime><openTime>2024-02-17</openTime><discovererName>YOLOYOLOYOLO</discovererName><formalWay>厂商已提供漏洞修补方案，请关注厂商主页及时更新：&#xD;
+https://www.esafenet.com/</formalWay><description>电子文档安全管理系统是一款可控授权的电子文档安全共享管理系统，采用实时动态加解密保护技术和实时权限回收机制，提供对各类电子文档内容级的安全保护。
+
+北京亿赛通科技发展有限责任公司电子文档安全管理系统存在任意文件读取漏洞，攻击者可利用该漏洞获取敏感信息。</description><patchName>北京亿赛通科技发展有限责任公司电子文档安全管理系统存在任意文件读取漏洞（CNVD-2024-08160）的补丁</patchName><patchDescription>电子文档安全管理系统是一款可控授权的电子文档安全共享管理系统，采用实时动态加解密保护技术和实时权限回收机制，提供对各类电子文档内容级的安全保护。&#xD;
+&#xD;
+北京亿赛通科技发展有限责任公司电子文档安全管理系统存在任意文件读取漏洞，攻击者可利用该漏洞获取敏感信息。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-07088</number><title>北京神州绿盟科技有限公司绿盟WAF存在命令执行漏洞（CNVD-2024-07088）</title><serverity>高</serverity><products><product>北京神州绿盟科技有限公司 绿盟WAF 6.0.7.3.57815</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-01-03</submitTime><openTime>2024-02-17</openTime><discovererName>杭州安恒信息技术股份有限公司</discovererName><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+http://update.nsfocus.com/update/listWafV67Detail/v/sys6070</formalWay><description>北京神州绿盟科技有限公司是一家以从事科技推广和应用服务业为主的企业。
+
+北京神州绿盟科技有限公司绿盟WAF存在命令执行漏洞，攻击者可利用该漏洞执行任意命令。</description><patchName>北京神州绿盟科技有限公司绿盟WAF存在命令执行漏洞（CNVD-2024-07088）的补丁</patchName><patchDescription>北京神州绿盟科技有限公司是一家以从事科技推广和应用服务业为主的企业。&#xD;
+&#xD;
+北京神州绿盟科技有限公司绿盟WAF存在命令执行漏洞，攻击者可利用该漏洞执行任意命令。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-08420</number><title>北京亿赛通科技发展有限责任公司电子文档安全管理系统存在未授权访问漏洞（CNVD-2024-08420）</title><serverity>中</serverity><products><product>北京亿赛通科技发展有限责任公司 电子文档安全管理系统 </product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-01-11</submitTime><openTime>2024-02-17</openTime><discovererName>YOLOYOLOYOLO</discovererName><formalWay>厂商已发布了漏洞修复程序，请及时关注更新：&#xD;
+https://www.esafenet.com/</formalWay><description>北京亿赛通科技发展有限责任公司是国内领先的数据安全业务供应商。
+
+北京亿赛通科技发展有限责任公司电子文档安全管理系统存在未授权访问漏洞，攻击者可利用该漏洞访问功能接口，修改文档状态。</description><patchName>北京亿赛通科技发展有限责任公司电子文档安全管理系统存在未授权访问漏洞（CNVD-2024-08420）的补丁</patchName><patchDescription>北京亿赛通科技发展有限责任公司是国内领先的数据安全业务供应商。&#xD;
+&#xD;
+北京亿赛通科技发展有限责任公司电子文档安全管理系统存在未授权访问漏洞，攻击者可利用该漏洞访问功能接口，修改文档状态。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-07403</number><title>北京海量数据技术股份有限公司vastbase存在逻辑缺陷漏洞</title><serverity>中</serverity><products><product>北京海量数据技术股份有限公司 vastbase V2.2</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-01-04</submitTime><openTime>2024-02-18</openTime><discovererName>凌涛</discovererName><formalWay>厂商已提供漏洞修补方案，请关注厂商主页及时更新：&#xD;
+https://www.vastdata.com.cn/</formalWay><description>vastbase是一种海量数据库。
+
+北京海量数据技术股份有限公司vastbase存在逻辑缺陷漏洞，攻击者可利用该漏洞通过构造特殊的SQL语句，绕过所有动态脱敏策略，从而查看脱敏前的原始数据。</description><patchName>北京海量数据技术股份有限公司vastbase存在逻辑缺陷漏洞的补丁</patchName><patchDescription>vastbase是一种海量数据库。&#xD;
+&#xD;
+北京海量数据技术股份有限公司vastbase存在逻辑缺陷漏洞，攻击者可利用该漏洞通过构造特殊的SQL语句，绕过所有动态脱敏策略，从而查看脱敏前的原始数据。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-07401</number><title>symphony存在命令执行漏洞</title><serverity>高</serverity><products><product>云南链滴科技有限公司 Symphony v3.6.3</product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-01-04</submitTime><openTime>2024-02-18</openTime><discovererName>夜行</discovererName><formalWay>厂商已提供漏洞修补方案，请关注厂商主页及时更新：&#xD;
+https://ld246.com/</formalWay><description>Symphony是一款基于PHP + MySQL的、使用XML和XSLT作为骨干的开源内容管理系统(CMS)。
+
+symphony存在命令执行漏洞，攻击者可利用该漏洞获取服务器权限。</description><patchName>symphony存在命令执行漏洞的补丁</patchName><patchDescription>Symphony是一款基于PHP + MySQL的、使用XML和XSLT作为骨干的开源内容管理系统(CMS)。&#xD;
+&#xD;
+symphony存在命令执行漏洞，攻击者可利用该漏洞获取服务器权限。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability><vulnerability><number>CNVD-2024-07383</number><title>杭州合众数据技术有限公司合众视频安全交换接入系统存在命令执行漏洞</title><serverity>高</serverity><products><product>杭州合众数据技术有限公司 合众视频安全交换接入系统 </product></products><isEvent>通用软硬件漏洞</isEvent><submitTime>2024-01-04</submitTime><openTime>2024-02-18</openTime><discovererName>我又饿了</discovererName><formalWay>厂商已提供漏洞修补方案，请关注厂商主页及时更新：&#xD;
+https://www.unimasdata.com/</formalWay><description>杭州合众数据技术有限公司（简称“合众数据”），成立于2003年，是一家专门从事数据安全与大数据领域研发、生产和销售的高科技公司。
+
+杭州合众数据技术有限公司合众视频安全交换接入系统存在命令执行漏洞，攻击者可利用该漏洞获取服务器权限。</description><patchName>杭州合众数据技术有限公司合众视频安全交换接入系统存在命令执行漏洞的补丁</patchName><patchDescription>杭州合众数据技术有限公司（简称“合众数据”），成立于2003年，是一家专门从事数据安全与大数据领域研发、生产和销售的高科技公司。&#xD;
+&#xD;
+杭州合众数据技术有限公司合众视频安全交换接入系统存在命令执行漏洞，攻击者可利用该漏洞获取服务器权限。目前，供应商发布了安全公告及相关补丁信息，修复了此漏洞。</patchDescription></vulnerability></vulnerabilitys>

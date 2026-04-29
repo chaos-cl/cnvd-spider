@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+logs/
+downloads/
+download_record.json
+*.png
+.venv/
